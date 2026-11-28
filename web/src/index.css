@@ -1,0 +1,445 @@
+@import url("https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-surface1: #111111;
+  --color-surface1-hover: #181818;
+  --color-surface2: #1a1a1a;
+  --color-surface2-hover: #222222;
+  --color-surface3: rgba(255, 255, 255, 0.1);
+  --color-surface3-solid: #2e2e2e;
+
+  --color-neutral1: #ffffff;
+  --color-neutral2: rgba(255, 255, 255, 0.72);
+  --color-neutral3: rgba(255, 255, 255, 0.42);
+
+  /* User Specified POP Palette */
+  --color-pop-white: #ffffff;
+  --color-pop-orange: #ff5722;
+  --color-pop-orange-hover: #f44336;
+  --color-pop-yellow: #ffd600;
+  --color-pop-yellow-hover: #ffea00;
+  --color-pop-black: #111111;
+  --color-pop-pink: #ff5c8d;
+  --color-pop-pink-hover: #f0487b;
+  --color-pop-cyan: #00e5ff;
+  --color-pop-cyan-hover: #00b0ff;
+  --color-pop-blue: #3d5afe;
+  --color-pop-violet: #7c4dff;
+
+  /* Harmonized Theme Aliases */
+  --color-pools-green: #ffd600;
+  --color-pools-green-hover: #ffea00;
+  --color-pools-pink: #ff5c8d;
+  --color-pools-pink-hover: #f0487b;
+  --color-pools-pink-solid: #261621;
+
+  --color-success: #00e5ff;
+  --color-warning: #ffd600;
+  --color-critical: #ff5722;
+
+  --font-brand: "Luckiest Guy", cursive;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-card: 20px;
+}
+
+:root {
+  --surface1: #111111;
+  --surface1-hover: #181818;
+  --surface2: #1a1a1a;
+  --surface2-hover: #222222;
+  --surface3: rgba(255, 255, 255, 0.1);
+  --surface3-solid: #2e2e2e;
+
+  --neutral1: #ffffff;
+  --neutral2: rgba(255, 255, 255, 0.72);
+  --neutral3: rgba(255, 255, 255, 0.42);
+
+  --pop-orange: #ff5722;
+  --pop-yellow: #ffd600;
+  --pop-black: #111111;
+  --pop-pink: #ff5c8d;
+  --pop-cyan: #00e5ff;
+  --pop-blue: #3d5afe;
+  --pop-violet: #7c4dff;
+
+  --pools-green: #ffd600;
+  --pools-green-hover: #ffea00;
+  --pools-pink: #ff5c8d;
+  --pools-pink-hover: #f0487b;
+
+  --success: #00e5ff;
+  --warning: #ffd600;
+  --critical: #ff5722;
+}
+
+body {
+  background-color: #111111;
+  color: #ffffff;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Wallet Adapter button overrides for POP theme */
+.poidh-wallet-btn {
+  background: linear-gradient(180deg, #ffe44d 0%, #ffd600 60%, #f5c400 100%) !important;
+  color: #111111 !important;
+  font-family: var(--font-brand) !important;
+  font-weight: 400 !important;
+  font-size: 12px !important;
+  letter-spacing: 0.04em !important;
+  height: 34px !important;
+  border-radius: 9999px !important;
+  padding: 0 16px !important;
+  border: 1.5px solid #e6b800 !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+    0 3px 0 #9e7b00,
+    0 5px 12px rgba(0, 0, 0, 0.42) !important;
+}
+
+.poidh-wallet-btn:hover {
+  background: linear-gradient(180deg, #ff7043 0%, #ff5722 65%, #e64a19 100%) !important;
+  color: #ffffff !important;
+  border-color: #d84315 !important;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.4),
+    0 5px 0 #9c2b0a,
+    0 8px 18px rgba(255, 87, 34, 0.35) !important;
+}
+
+.poidh-wallet-btn:active {
+  transform: translateY(3px) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 1px 0 #9c2b0a,
+    0 2px 6px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Tactile Skeuomorphic Surfaces & Arcade Controls */
+.skeuo-card {
+  background: linear-gradient(180deg, #222222 0%, #171717 100%);
+  border: 2px solid #323232;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45),
+    0 4px 0 #090909;
+}
+
+.skeuo-card-interactive {
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.skeuo-card-interactive:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-2px);
+}
+
+.skeuo-well {
+  background: linear-gradient(180deg, #0d0d0d 0%, #141414 100%);
+  border: 1.5px solid #2a2a2a;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.8),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.skeuo-input {
+  background: linear-gradient(180deg, #0b0b0b 0%, #131313 100%);
+  border: 1.5px solid #323232;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.skeuo-pill {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.skeuo-btn-yellow {
+  background: linear-gradient(180deg, #ffe552 0%, #ffd600 58%, #f0c000 100%);
+  color: #111111;
+  border: 1.5px solid #e0b400;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+    0 4px 0 #997700,
+    0 6px 14px rgba(0, 0, 0, 0.4);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+
+.skeuo-btn-yellow:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+    0 5px 0 #997700,
+    0 8px 18px rgba(255, 214, 0, 0.25);
+}
+
+.skeuo-btn-yellow:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 1px 0 #997700,
+    0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+.skeuo-btn-orange {
+  background: linear-gradient(180deg, #ff7043 0%, #ff5722 60%, #e64a19 100%);
+  color: #ffffff;
+  border: 1.5px solid #d84315;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+    0 4px 0 #9c2b0a,
+    0 6px 14px rgba(0, 0, 0, 0.4);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+
+.skeuo-btn-orange:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+    0 5px 0 #9c2b0a,
+    0 8px 18px rgba(255, 87, 34, 0.3);
+}
+
+.skeuo-btn-orange:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 1px 0 #9c2b0a,
+    0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+.skeuo-btn-cyan {
+  background: linear-gradient(180deg, #4df0ff 0%, #00e5ff 60%, #00b8d4 100%);
+  color: #111111;
+  border: 1.5px solid #00a3bd;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+    0 4px 0 #00778a,
+    0 6px 14px rgba(0, 0, 0, 0.4);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+
+.skeuo-btn-cyan:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+    0 5px 0 #00778a,
+    0 8px 18px rgba(0, 229, 255, 0.25);
+}
+
+.skeuo-btn-cyan:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 1px 0 #00778a,
+    0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+.skeuo-btn-dark {
+  background: linear-gradient(180deg, #272727 0%, #1a1a1a 100%);
+  border: 1.5px solid #353535;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 3px 0 #0a0a0a,
+    0 5px 10px rgba(0, 0, 0, 0.38);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.skeuo-btn-dark:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2e2e2e 0%, #202020 100%);
+  border-color: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 4px 0 #0a0a0a,
+    0 7px 14px rgba(0, 0, 0, 0.45);
+}
+
+.skeuo-btn-dark:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 0 #0a0a0a,
+    0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes skeleton-shimmer-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    110deg,
+    #1f1f1f 0%,
+    #1f1f1f 35%,
+    #2e2e2e 50%,
+    #1f1f1f 65%,
+    #1f1f1f 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer-sweep 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
+    background: #222222;
+  }
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-mini-x {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.scrollbar-mini-x::-webkit-scrollbar {
+  height: 4px;
+}
+
+.scrollbar-mini-x::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-mini-x::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+.scrollbar-mini-x:hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.scrollbar-mini-y {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.scrollbar-mini-y::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-mini-y::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-mini-y::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+.scrollbar-mini-y:hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* POV Arcade Cabinet & CRT Monitor Styles */
+.arcade-room-bg {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 15%, rgba(255, 214, 0, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 50% 85%, rgba(255, 87, 34, 0.07) 0%, transparent 65%),
+    #070709;
+}
+
+.arcade-cabinet-frame {
+  background: linear-gradient(180deg, #27272b 0%, #1a1a1d 35%, #121215 100%);
+  border: 2px solid #35353b;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.7);
+}
+
+.arcade-marquee {
+  background: linear-gradient(180deg, #1f1f24 0%, #121216 100%);
+  border-bottom: 2px solid #2e2e34;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.arcade-crt-recess {
+  background: #0a0a0c;
+  border: 2px solid #08080a;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 4px 10px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.arcade-crt-screen {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, transparent 22%),
+    #111111;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.arcade-crt-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.24) 0px,
+    rgba(0, 0, 0, 0.24) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.22;
+}
+
+.arcade-crt-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(255, 255, 255, 0.015) 24%,
+    transparent 48%
+  );
+}
+
+.arcade-screw {
+  background: radial-gradient(circle at 35% 35%, #4a4a52 0%, #1d1d21 75%);
+  border: 1px solid #0b0b0d;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.arcade-deck {
+  background: linear-gradient(180deg, #212126 0%, #141417 100%);
+  border-top: 2px solid #323238;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.75);
+}
+
+.arcade-speaker-grille {
+  background-image: radial-gradient(#09090b 1.5px, transparent 1.5px);
+  background-size: 6px 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcade-crt-scanlines {
+    opacity: 0.12;
+  }
+}

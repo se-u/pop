@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 -80 700 700">
+  <defs>
+    <linearGradient id="letterGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#ECECEC" />
+      <stop offset="100%" stop-color="#D4D4D4" />
+    </linearGradient>
+
+    <linearGradient id="balloonBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F6EE" />
+      <stop offset="75%" stop-color="#EEECE1" />
+      <stop offset="100%" stop-color="#E2DFD0" />
+    </linearGradient>
+  </defs>
+
+  <rect x="50" y="-80" width="700" height="700" rx="160" fill="#FFD600" />
+
+  <g id="left-p">
+    <path d="M 96 172 Q 112 138 154 132" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+    <path d="M 105 212 Q 100 185 108 164" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+    <circle cx="170" cy="128" r="4" fill="#111111" />
+    <circle cx="183" cy="126" r="3" fill="#111111" />
+    <path d="M 255 123 Q 285 130 305 162" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+    <path d="M 286 118 L 301 138" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+    <path d="M 308 119 L 312 134" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+
+    <circle cx="122" cy="296" r="3.5" fill="#111111" />
+    <circle cx="126" cy="312" r="3.5" fill="#111111" />
+    <path d="M 130 326 Q 138 368 148 386 Q 156 398 168 403" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+    <path d="M 210 400 Q 232 392 236 368" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+    <path d="M 227 394 Q 238 388 242 377" fill="none" stroke="#111111" stroke-width="4.5" stroke-linecap="round" />
+
+    <path d="M 122 182 
+             C 118 152, 165 138, 215 138 
+             C 272 138, 304 166, 304 214 
+             C 304 265, 272 294, 215 304 
+             L 222 352 
+             C 226 378, 206 394, 182 394 
+             C 158 394, 146 378, 142 350 
+             Z" fill="url(#letterGrad)" stroke="#111111" stroke-width="11" stroke-linejoin="round" />
+
+    <path d="M 196 194 
+             C 226 190, 240 202, 240 220 
+             C 240 238, 226 248, 204 252 Z" fill="#EAEAEA" stroke="#111111" stroke-width="10" stroke-linejoin="round" />
+
+    <path d="M 146 250 L 154 298" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+    <circle cx="157" cy="312" r="3.5" fill="#FFFFFF" />
+    <circle cx="202" cy="268" r="4" fill="#FFFFFF" />
+  </g>
+
+  <g id="right-p">
+    <path d="M 654 142 Q 684 156 696 184" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+    <path d="M 672 138 Q 686 146 694 158" fill="none" stroke="#111111" stroke-width="4.5" stroke-linecap="round" />
+    <circle cx="702" cy="202" r="3.5" fill="#111111" />
+    <circle cx="705" cy="214" r="3" fill="#111111" />
+    <path d="M 704 250 Q 692 296 634 322" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+    <circle cx="618" cy="326" r="4" fill="#111111" />
+    <circle cx="598" cy="326" r="3" fill="#111111" />
+    <path d="M 569 354 Q 560 398 518 400 Q 505 400 496 394" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+    <path d="M 472 348 Q 470 368 478 378" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" />
+
+    <path d="M 522 152 
+             C 530 136, 578 138, 622 148 
+             C 672 160, 694 196, 688 242 
+             C 682 288, 642 316, 588 312 
+             L 562 308 
+             L 554 352 
+             C 550 376, 532 386, 510 382 
+             C 488 378, 482 360, 486 334 
+             Z" fill="url(#letterGrad)" stroke="#111111" stroke-width="11" stroke-linejoin="round" />
+
+    <path d="M 582 198 
+             C 612 200, 624 214, 620 232 
+             C 616 250, 600 258, 574 254 Z" fill="#EAEAEA" stroke="#111111" stroke-width="10" stroke-linejoin="round" />
+
+    <path d="M 664 214 Q 666 232 661 244" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+    <circle cx="655" cy="254" r="3.5" fill="#FFFFFF" />
+    <path d="M 600 274 Q 618 274 628 265" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+  </g>
+
+  <g id="center-balloon">
+    <path d="M 384 374 L 404 374 L 412 392 C 402 396 386 396 376 392 Z" fill="#E5E4DA" stroke="#111111" stroke-width="7" stroke-linejoin="round" />
+    <rect x="383" y="381" width="5" height="5" fill="#9E9E9E" />
+    <rect x="394" y="385" width="6" height="5" fill="#B5B5B5" />
+    <rect x="398" y="378" width="4" height="4" fill="#FFFFFF" />
+
+    <path d="M 392 396 C 392 418, 342 414, 342 442" fill="none" stroke="#111111" stroke-width="13" stroke-linecap="round" />
+    <path d="M 392 396 C 392 418, 342 414, 342 442" fill="none" stroke="#F7F6EE" stroke-width="5" stroke-linecap="round" />
+
+    <path d="M 412 376 C 430 378, 438 394, 436 410" fill="none" stroke="#111111" stroke-width="7" stroke-linecap="round" />
+
+    <path d="M 394 140 
+             C 458 140, 502 184, 502 246 
+             C 502 314, 452 374, 394 374 
+             C 336 374, 286 314, 286 246 
+             C 286 184, 330 140, 394 140 Z" fill="url(#balloonBody)" stroke="#111111" stroke-width="9" />
+
+    <path d="M 436 154 
+             C 472 174, 492 208, 492 246 
+             C 492 308, 446 362, 394 366 
+             C 376 366, 360 362, 348 354 
+             C 406 356, 470 316, 470 246 
+             C 470 206, 458 174, 436 154 Z" fill="#C9C7BA" />
+
+    <path d="M 378 158 C 336 164, 306 196, 304 234 C 318 252, 354 246, 376 218 C 394 194, 392 166, 378 158 Z" fill="#FFFFFF" opacity="0.85" />
+
+    <path d="M 366 167 C 338 174, 318 198, 313 227" fill="none" stroke="#111111" stroke-width="9" stroke-linecap="round" />
+  </g>
+
+  <g id="particles" stroke="#111111" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M 434 114 H 439 V 120 H 445 V 125 H 439 V 131 H 434 V 125 H 428 V 120 H 434 Z" fill="#FFFFFF" />
+    <path d="M 496 98 H 504 V 102 H 508 V 110 H 504 V 114 H 496 V 110 H 492 V 102 H 496 Z" fill="none" />
+    <circle cx="473" cy="129" r="3.5" fill="none" />
+    <g fill="#111111" stroke="none" transform="translate(505, 132)">
+      <rect x="6" y="0" width="6" height="6" />
+      <rect x="0" y="6" width="6" height="6" />
+      <rect x="12" y="6" width="6" height="6" />
+      <rect x="6" y="12" width="6" height="6" />
+    </g>
+    <path d="M 494 152 H 500 V 155 H 503 V 161 H 500 V 164 H 494 V 161 H 491 V 155 H 494 Z" fill="none" />
+    <rect x="541" y="141" width="5" height="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+    <circle cx="531" cy="166" r="3" fill="none" />
+    <path d="M 541 190 H 545 V 196 H 551 V 200 H 545 V 206 H 541 V 200 H 535 V 196 H 541 Z" fill="#FFFFFF" />
+    <circle cx="543" cy="226" r="4.5" fill="none" />
+    <circle cx="523" cy="245" r="4" fill="none" />
+    <path d="M 509 271 H 516 V 274 H 519 V 281 H 516 V 284 H 509 V 281 H 506 V 274 H 509 Z" fill="none" />
+
+    <rect x="268" y="274" width="6" height="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+    <g fill="#111111" stroke="none" transform="translate(248, 296)">
+      <rect x="0" y="0" width="5" height="5" />
+      <rect x="10" y="0" width="5" height="5" />
+      <rect x="5" y="5" width="5" height="5" />
+      <rect x="0" y="10" width="5" height="5" />
+      <rect x="10" y="10" width="5" height="5" />
+    </g>
+    <circle cx="291" cy="316" r="5" fill="none" />
+    <circle cx="269" cy="330" r="3" fill="none" />
+    <path d="M 299 338 H 303 V 344 H 309 V 348 H 303 V 354 H 299 V 348 H 293 V 344 H 299 Z" fill="#FFFFFF" />
+    <path d="M 328 354 H 336 V 358 H 340 V 366 H 336 V 370 H 328 V 366 H 324 V 358 H 328 Z" fill="none" />
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "solana-social-bounty",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:sdk": "pnpm --filter @solana-social-bounty/sdk build",
+    "build:web": "pnpm --filter bounty-web build",
+    "build": "pnpm build:sdk && pnpm build:web",
+    "dev": "pnpm --filter bounty-web dev",
+    "test": "pnpm --filter @solana-social-bounty/sdk test",
+    "typecheck": "pnpm build:sdk && pnpm build:web"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.5.4",
+    "vitest": "^5.1.1"
+  }
+}

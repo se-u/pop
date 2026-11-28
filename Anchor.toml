@@ -1,0 +1,21 @@
+[toolchain]
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+social_bounty = "4WPe9kgns88aReGsY398kFqUTpna2URdijGQgRhnFrgY"
+
+[programs.devnet]
+social_bounty = "4WPe9kgns88aReGsY398kFqUTpna2URdijGQgRhnFrgY"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "Devnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "pnpm --filter @solana-social-bounty/sdk exec tsx ../tests/test-onchain.ts"

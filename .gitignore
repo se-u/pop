@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.DS_Store
+target/
+.anchor/
+*.log
+test-ledger/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Beads / Dolt / local databases
+.dolt/
+*.db
+*.sqlite*
+.beads-credential-key
+.beads/proxieddb/
+
+# Build & tool caches
+.turbo/
+.vite/
