@@ -50,11 +50,10 @@ describe("social-bounty Anchor Integration Tests", () => {
       await provider.connection.confirmTransaction(sig3);
     }
 
-    // Initialize global counter
     try {
       await client.initializeGlobal();
-    } catch (e) {
-      // already initialized
+    } catch {
+      // global_counter PDA may already exist on persistent validators
     }
   });
 
@@ -73,7 +72,6 @@ describe("social-bounty Anchor Integration Tests", () => {
     assert.equal(bountyAcc.name, "Find Solana Whitepaper");
     assert.equal(bountyAcc.amount.toString(), bountyAmount.toString());
 
-    // Claimant submits proof
     const claimantProvider = new anchor.AnchorProvider(provider.connection, new anchor.Wallet(claimant), {});
     const claimantClient = new SocialBountyClient(new Program(program.idl, claimantProvider));
 
@@ -87,7 +85,6 @@ describe("social-bounty Anchor Integration Tests", () => {
     assert.equal(claimAcc.name, "Solana Whitepaper PDF");
     assert.isFalse(claimAcc.accepted);
 
-    // Issuer accepts claim
     await issuerClient.acceptSoloClaim(bountyId, claimId, claimant.publicKey);
 
     const updatedBounty = await program.account.bountyState.fetch(bountyPDA);
@@ -128,7 +125,6 @@ describe("social-bounty Anchor Integration Tests", () => {
     assert.equal(openBountyAcc.participantCount, 2);
     assert.equal(openBountyAcc.amount.toString(), expectedTotal.toString());
 
-    // Claimant submits claim
     const claimantProvider = new anchor.AnchorProvider(provider.connection, new anchor.Wallet(claimant), {});
     const claimantClient = new SocialBountyClient(new Program(program.idl, claimantProvider));
 

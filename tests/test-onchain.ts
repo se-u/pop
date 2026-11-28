@@ -29,7 +29,6 @@ async function runDevnetTests() {
   console.log(`[Payer] Balance: ${(balance / LAMPORTS_PER_SOL).toFixed(4)} SOL`);
   console.log(`[Program] ID: ${program.programId.toBase58()}`);
 
-  // Test Actors
   const issuer = Keypair.generate();
   const contributor = Keypair.generate();
   const claimant = Keypair.generate();
@@ -53,7 +52,6 @@ async function runDevnetTests() {
   const fundSig = await provider.sendAndConfirm(fundTx);
   console.log(`   Fund Tx: https://explorer.solana.com/tx/${fundSig}?cluster=devnet`);
 
-  // Initialize Global Counter if not exists
   console.log("\n2. Checking / Initializing Global Counter...");
   const [globalPDA] = getGlobalCounterPDA(program.programId);
   try {
@@ -65,7 +63,6 @@ async function runDevnetTests() {
     console.log(`   Init Tx: https://explorer.solana.com/tx/${initTx}?cluster=devnet`);
   }
 
-  // --- Test 1: Solo Bounty Flow ---
   console.log("\n3. Testing Solo Bounty Flow...");
   const issuerProvider = new anchor.AnchorProvider(connection, new anchor.Wallet(issuer), { commitment: "confirmed" });
   const issuerClient = new SocialBountyClient(new Program(idl, issuerProvider));
@@ -85,7 +82,6 @@ async function runDevnetTests() {
   if (soloBountyAcc.name !== "Devnet Whitepaper Verification") throw new Error("Bounty name mismatch");
   console.log("   [Verified] Bounty state verified on-chain.");
 
-  // Claimant submits proof
   const claimantProvider = new anchor.AnchorProvider(connection, new anchor.Wallet(claimant), { commitment: "confirmed" });
   const claimantClient = new SocialBountyClient(new Program(idl, claimantProvider));
 
@@ -103,7 +99,6 @@ async function runDevnetTests() {
   if (soloClaimAcc.accepted !== false) throw new Error("Claim should not be accepted yet");
   console.log("   [Verified] Claim state submitted and pending verification.");
 
-  // Issuer accepts claim and triggers payout
   console.log("\n   Issuer accepting claim & paying out bounty...");
   const acceptSoloTx = await issuerClient.acceptSoloClaim(soloBountyId, soloClaimId, claimant.publicKey);
   console.log(`   Accept Tx: https://explorer.solana.com/tx/${acceptSoloTx}?cluster=devnet`);
@@ -113,7 +108,6 @@ async function runDevnetTests() {
   if (!updatedSoloClaim.accepted) throw new Error("Claim was not marked accepted");
   console.log("   [Verified] Solo bounty accepted and escrow successfully paid out!");
 
-  // --- Test 2: Open Bounty Flow ---
   console.log("\n4. Testing Open Bounty Flow (Crowdfunded + Voting)...");
   const openInitialAmount = new BN(0.01 * LAMPORTS_PER_SOL);
   const openJoinAmount = new BN(0.01 * LAMPORTS_PER_SOL);
@@ -128,7 +122,6 @@ async function runDevnetTests() {
   console.log(`   Open Bounty PDA: ${openBountyPDA.toBase58()}`);
   console.log(`   Create Open Tx: https://explorer.solana.com/tx/${createOpenTx}?cluster=devnet`);
 
-  // Contributor joins
   console.log("\n   Contributor joining bounty with 0.01 SOL co-funding...");
   const contributorProvider = new anchor.AnchorProvider(connection, new anchor.Wallet(contributor), { commitment: "confirmed" });
   const contributorClient = new SocialBountyClient(new Program(idl, contributorProvider));
@@ -139,7 +132,6 @@ async function runDevnetTests() {
   const openBountyAcc = await program.account.bountyState.fetch(openBountyPDA);
   console.log(`   [Verified] Total participants: ${openBountyAcc.participantCount}, Total pool: ${(openBountyAcc.amount.toNumber() / LAMPORTS_PER_SOL)} SOL`);
 
-  // Claimant submits proof for open bounty
   console.log("\n   Claimant submitting proof for Open Bounty...");
   const { claimId: openClaimId, claimPDA: openClaimPDA, votePDA, tx: claimOpenTx } = await claimantClient.claimOpenBounty(
     openBountyId,
@@ -150,7 +142,6 @@ async function runDevnetTests() {
   console.log(`   Vote Record PDA: ${votePDA.toBase58()}`);
   console.log(`   Claim Tx: https://explorer.solana.com/tx/${claimOpenTx}?cluster=devnet`);
 
-  // Community votes
   console.log("\n   Voting: Issuer and Contributor vote YES...");
   const vote1Tx = await issuerClient.vote(openBountyId, openClaimId, true);
   console.log(`   Issuer Vote Tx: https://explorer.solana.com/tx/${vote1Tx}?cluster=devnet`);

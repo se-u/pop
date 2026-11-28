@@ -57,7 +57,6 @@ pub fn create_solo_bounty(
     bounty.created_at = Clock::get()?.unix_timestamp;
     bounty.bump = ctx.bumps.bounty;
 
-    // Escrow transfer lamports from issuer to bounty PDA
     system_program::transfer(
         CpiContext::new(
             ctx.accounts.system_program.to_account_info(),
@@ -156,7 +155,6 @@ pub fn accept_solo_claim(ctx: Context<AcceptSoloClaim>, bounty_id: u64, claim_id
     let claim = &mut ctx.accounts.claim;
     require!(claim.bounty_id == bounty_id && claim.id == claim_id, BountyError::InvalidClaim);
 
-    // Calculate fee (2.5%) and net claimant amount
     let total_amount = bounty.amount;
     let fee = total_amount
         .checked_mul(FEE_BPS)
@@ -171,7 +169,6 @@ pub fn accept_solo_claim(ctx: Context<AcceptSoloClaim>, bounty_id: u64, claim_id
     bounty.amount = 0;
     claim.accepted = true;
 
-    // Transfer from bounty PDA to claimant and treasury
     **bounty.to_account_info().try_borrow_mut_lamports()? = bounty
         .to_account_info()
         .lamports()
