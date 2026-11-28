@@ -42,7 +42,7 @@ Edit `web/.env`:
 | Variable | Required | Default | Description |
 | --- | --- | --- | --- |
 | `VITE_SOLANA_RPC` | No | `https://api.devnet.solana.com` | Solana JSON-RPC endpoint used by the web app |
-| `VITE_POLLAR_PUBLISHABLE_KEY` | No | *(empty)* | Pollar SDK publishable key for Google/Email embedded login and sponsored Devnet gas |
+| `VITE_POLLAR_PUBLISHABLE_KEY` | No | *(empty)* | Pollar SDK publishable key for Pollar SIWS, Local On-Ramp/Cashout, Send/Receive, and sponsored Devnet gas |
 
 ### 3. Build & run locally
 
