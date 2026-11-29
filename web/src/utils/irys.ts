@@ -28,6 +28,23 @@ export async function getIrysDevnetUploader(
     .devnet();
 }
 
+export interface ClaimMetadata {
+  description?: string;
+  image?: string;
+}
+
+const claimMetadataCache = new Map<string, ClaimMetadata>();
+const localMediaCache = new Map<string, string>();
+
+function cacheKeyForUri(uri: string): string {
+  return resolveStorageUrl(uri);
+}
+
+export function getLocalMediaFallback(uri: string): string | undefined {
+  if (!uri) return undefined;
+  return localMediaCache.get(cacheKeyForUri(uri));
+}
+
 /**
  * Upload a File to Irys Devnet (Arweave), funding automatically if balance is short.
  */
@@ -53,6 +70,10 @@ export async function uploadFileToIrysDevnet(
   });
 
   const gatewayUrl = `${IRYS_GATEWAY_BASE}/${receipt.id}`;
+  if (file.type.startsWith("image/") && typeof URL !== "undefined") {
+    localMediaCache.set(cacheKeyForUri(gatewayUrl), URL.createObjectURL(file));
+  }
+
   return {
     id: receipt.id,
     uri: gatewayUrl,
@@ -68,32 +89,54 @@ export async function uploadClaimMetadataToIrysDevnet(
   const file = new File([JSON.stringify(metadata)], "claim-metadata.json", {
     type: "application/json",
   });
-  return uploadFileToIrysDevnet(wallet, file, rpcUrl);
+  const result = await uploadFileToIrysDevnet(wallet, file, rpcUrl);
+  claimMetadataCache.set(cacheKeyForUri(result.uri), {
+    description: metadata.description || undefined,
+    image: metadata.image || undefined,
+  });
+  return result;
 }
 
 /**
  * Fetch optional JSON proof metadata (description + image) from a storage URI.
  */
 export async function fetchClaimMetadata(
-  uri: string
-): Promise<{ description?: string; image?: string } | null> {
+  uri: string,
+  bypassCache: boolean = false
+): Promise<ClaimMetadata | null> {
   const url = resolveStorageUrl(uri);
   if (!url.startsWith("http://") && !url.startsWith("https://")) {
     return null;
   }
 
+  const cached = claimMetadataCache.get(url);
+  if (cached && !bypassCache) {
+    return cached;
+  }
+
   const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 3500);
+  const timeout = window.setTimeout(() => controller.abort(), 5000);
   try {
-    const res = await fetch(url, { signal: controller.signal });
+    const res = await fetch(url, {
+      signal: controller.signal,
+      cache: bypassCache ? "no-store" : "default",
+    });
     if (!res.ok) return null;
-    const contentType = res.headers.get("content-type") || "";
-    if (!contentType.includes("application/json") && !contentType.includes("text/plain")) {
+    const contentType = (res.headers.get("content-type") || "").toLowerCase();
+    if (
+      contentType.startsWith("image/") ||
+      contentType.startsWith("video/") ||
+      contentType.startsWith("audio/") ||
+      contentType.includes("application/pdf") ||
+      contentType.includes("application/zip")
+    ) {
       return null;
     }
-    const data = await res.json();
+    const text = await res.text();
+    if (!text || text.length > 64_000) return null;
+    const data = JSON.parse(text);
     if (!data || typeof data !== "object") return null;
-    return {
+    const parsed: ClaimMetadata = {
       description: typeof data.description === "string" ? data.description : undefined,
       image:
         typeof data.image === "string"
@@ -102,6 +145,8 @@ export async function fetchClaimMetadata(
           ? data.mediaUri
           : undefined,
     };
+    claimMetadataCache.set(url, parsed);
+    return parsed;
   } catch {
     return null;
   } finally {

@@ -88,6 +88,7 @@ export function ClaimDetailModal({
             <div className="relative w-full rounded-xl overflow-hidden skeuo-well">
               <RevealImage
                 src={claim.coverUrl}
+                metadataUri={claim.uri}
                 alt={claim.name}
                 onLoadError={() => setMediaFailed(true)}
                 className="w-full h-72 sm:h-96"

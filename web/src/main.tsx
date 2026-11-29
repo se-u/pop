@@ -220,6 +220,10 @@ function App() {
 
   const uploadProofFile = async (file: File) => {
     if (!claimModalBounty) return;
+    if (!file.type.startsWith("image/")) {
+      showToast("Only image files are supported (PNG, JPG, GIF, WebP).");
+      return;
+    }
     const bountyId = claimModalBounty.id;
     const prevPreview = claimDrafts[bountyId]?.previewUrl;
     if (prevPreview?.startsWith("blob:")) {
@@ -843,6 +847,7 @@ function App() {
                     >
                       <RevealImage
                         src={claim.coverUrl}
+                        metadataUri={claim.uri}
                         alt={claim.name}
                         fallbackAddress={claim.claimantPubkey}
                         className="w-full h-full"
@@ -1274,7 +1279,7 @@ function App() {
                           Replace
                           <input
                             type="file"
-                            accept="image/*,video/*,application/pdf,.zip,.json"
+                            accept="image/*"
                             disabled={uploadingClaimProof}
                             onChange={handleUploadProofToIrys}
                             className="hidden"
@@ -1313,7 +1318,7 @@ function App() {
                           Replace
                           <input
                             type="file"
-                            accept="image/*,video/*,application/pdf,.zip,.json"
+                            accept="image/*"
                             disabled={uploadingClaimProof}
                             onChange={handleUploadProofToIrys}
                             className="hidden"
@@ -1342,14 +1347,14 @@ function App() {
                   ) : (
                     <label className="flex flex-col items-center justify-center text-center p-7 cursor-pointer min-h-[140px]">
                       <span className="text-xs font-semibold text-white mb-1">
-                        Drag & drop proof file here, or click to browse
+                        Drag & drop proof image here, or click to browse
                       </span>
                       <span className="text-[11px] font-mono text-neutral3">
-                        Images, video, PDF, ZIP — uploaded via your Solana Devnet wallet
+                        Images only (PNG, JPG, GIF, WebP) — uploaded via your Solana Devnet wallet
                       </span>
                       <input
                         type="file"
-                        accept="image/*,video/*,application/pdf,.zip,.json"
+                        accept="image/*"
                         disabled={uploadingClaimProof}
                         onChange={handleUploadProofToIrys}
                         className="hidden"

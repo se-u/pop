@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { BountyItem, ClaimItem, ContributorItem } from "../types/bounty";
-import { ClaimPixelArt, PixelAvatar } from "./ClaimPixelArt";
-import { Skeleton } from "./Skeletons";
+import { PixelAvatar } from "./ClaimPixelArt";
+import { RevealImage } from "./RevealImage";
 import {
   BallotBoxIcon,
   CheckIcon,
@@ -270,37 +270,16 @@ export function VotingStatusPieCard({
 }
 
 function MiniProofThumb({ claim }: { claim: ClaimItem }) {
-  const [failed, setFailed] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    setFailed(false);
-    setLoaded(false);
-  }, [claim.coverUrl]);
-
-  if (claim.coverUrl && !failed) {
-    return (
-      <div className="relative w-full h-full">
-        {!loaded && (
-          <Skeleton className="absolute inset-0 w-full h-full rounded-none" />
-        )}
-        <img
-          src={claim.coverUrl}
-          alt={`Claim #${claim.id}`}
-          onLoad={() => setLoaded(true)}
-          onError={() => {
-            setFailed(true);
-            setLoaded(true);
-          }}
-          className={`w-full h-full object-cover transition-opacity duration-200 ${
-            loaded ? "opacity-100" : "opacity-0"
-          }`}
-        />
-      </div>
-    );
-  }
-
-  return <ClaimPixelArt address={claim.claimantPubkey} className="w-full h-full" />;
+  return (
+    <RevealImage
+      src={claim.coverUrl}
+      metadataUri={claim.uri}
+      alt={`Claim #${claim.id}`}
+      fallbackAddress={claim.claimantPubkey}
+      className="w-full h-full"
+      imgClassName="w-full h-full object-cover"
+    />
+  );
 }
 
 export function ClaimsComparisonChartCard({

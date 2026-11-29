@@ -897,6 +897,7 @@ export function BountyDetailPage({
                     >
                       <RevealImage
                         src={claim.coverUrl}
+                        metadataUri={claim.uri}
                         alt={claim.name}
                         fallbackAddress={claim.claimantPubkey}
                         className="w-full h-full"
